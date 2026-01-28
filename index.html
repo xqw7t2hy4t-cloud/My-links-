@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>haZe • Links</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+    --bg1: #120018;
+    --bg2: #2a003d;
+    --purple: #a855f7;
+    --purple-light: #c084fc;
+    --glass: rgba(255,255,255,0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* Фоновое свечение */
+body::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: var(--purple);
+    filter: blur(180px);
+    opacity: 0.35;
+    animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-60px); }
+    100% { transform: translateY(0); }
+}
+
+.card {
+    position: relative;
+    z-index: 1;
+    width: 340px;
+    padding: 35px 25px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+    backdrop-filter: blur(16px);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(168,85,247,0.35);
+    text-align: center;
+    animation: appear 1.1s ease forwards;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    box-shadow: 0 0 25px rgba(168,85,247,0.8);
+    user-select: none;
+}
+
+h1 {
+    margin: 10px 0 5px;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+}
+
+p {
+    margin: 0 0 25px;
+    font-size: 14px;
+    opacity: 0.75;
+}
+
+.links a {
+    display: block;
+    padding: 14px;
+    margin: 12px 0;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 16px;
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.links a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(168,85,247,0.35), transparent);
+    transform: translateX(-100%);
+    transition: 0.5s;
+}
+
+.links a:hover::before {
+    transform: translateX(100%);
+}
+
+.links a:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.6); /* Фиолетовое свечение */
+    border-color: var(--purple-light);
+    background: rgba(168, 85, 247, 0.1);
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: 12px;
+    opacity: 0.4;
+}
+</style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="avatar">⚡</div> 
+        <h1>haZe</h1>
+        <p>links & socials</p>
+
+        <div class="links">
+            <a href="https://t.me/NotLegendGroup" target="_blank">Telegram</a>
+            <a href="https://www.instagram.com/haze.1337.55?igsh=MTJkYnl4M3NlbDZ3bw%3D%3D&utm_source=qr" target="_blank">Instagram</a>
+        </div>
+
+        <div class="footer">© haZe</div>
+    </div>
+</body>
+</html>
